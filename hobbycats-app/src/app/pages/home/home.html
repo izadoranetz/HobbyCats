@@ -1,0 +1,69 @@
+<div class="page-app" style="background-color: var(--c-cream);">
+
+  <h1 class="page-title">Hello, {{ user()?.name }}!</h1>
+
+  <!-- Stats + Badge row -->
+  <div class="stats-row">
+    <div class="stats-card">
+      <p class="stats-label-top">{{ statsMessage() }}</p>
+      <div class="stats-numbers">
+        <div>
+          <span class="stat-val">{{ todaySaved() }} min</span>
+          <span class="stat-label">of screentime saved today</span>
+        </div>
+        <div>
+          <span class="stat-val">{{ totalSaved() }} min</span>
+          <span class="stat-label">of screentime saved in total</span>
+        </div>
+      </div>
+    </div>
+
+    @if (badge(); as b) {
+      <div class="badge-card">
+        <span class="badge-congrats">Congrats!</span>
+        <div class="badge-icon-wrap">{{ b.icon }}</div>
+        <span class="badge-name">{{ b.name }}</span>
+      </div>
+    }
+  </div>
+
+  <!-- Active timer -->
+  @if (activeTimerHobby(); as name) {
+    <div class="timer-card">
+      <p class="timer-label">Practicing {{ name }}...</p>
+      <div class="timer-display">{{ timerDisplay() }}</div>
+      <button class="timer-finish-btn" (click)="finishCheckin()">Finish checkin ✓</button>
+    </div>
+  }
+
+  <!-- Hobby cards -->
+  @for (hobby of hobbies(); track hobby.name) {
+    <div class="hobby-card">
+      <div class="hobby-card-left" [style.background-color]="hobby.color">
+        <span class="hobby-emoji">{{ hobby.icon }}</span>
+      </div>
+      <div class="hobby-card-right">
+        <div class="hobby-name-text">{{ hobby.name }}</div>
+        <div class="hobby-checkin-count">{{ hobby.totalCheckins }} check-ins</div>
+        <div class="dots-row">
+          @for (filled of dots(hobby); track $index) {
+            <span class="dot" [class.filled]="filled"></span>
+          }
+        </div>
+        <div class="month-label">{{ hobby.totalCheckins }}/20 this month</div>
+        <div class="progress-bar-wrap">
+          <div class="progress-fill" [style.width.%]="progress(hobby)"></div>
+        </div>
+        <div class="hobby-card-actions">
+          @if (isDoneToday(hobby.name)) {
+            <button class="btn-done">Done ✓</button>
+          } @else {
+            <button class="btn-start" (click)="startCheckin(hobby)">Start ▶</button>
+          }
+        </div>
+      </div>
+    </div>
+  }
+</div>
+
+<app-navbar />

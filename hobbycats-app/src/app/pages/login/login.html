@@ -1,0 +1,26 @@
+<div class="page-auth" style="background-color: var(--c-rose);">
+  <div class="lang-switcher">
+    <button class="lang-btn active">EN</button>
+    <button class="lang-btn">PT-BR</button>
+  </div>
+
+  <img src="hobbycats-logo.png" alt="HobbyCats" class="logo-img" />
+
+  <div class="auth-form">
+    <div class="form-group">
+      <label class="form-label">E-mail</label>
+      <input class="form-input" type="email" placeholder="you@email.com" [(ngModel)]="email" />
+    </div>
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      <input class="form-input" type="password" placeholder="•••••••" [(ngModel)]="password" />
+    </div>
+
+    @if (error()) {
+      <p style="color: var(--c-coral); font-size: 13px; font-weight: 600; margin-bottom: 12px;">{{ error() }}</p>
+    }
+
+    <button class="btn-primary" (click)="login()">Continue</button>
+    <button class="btn-outline" (click)="goBack()">← Back</button>
+  </div>
+</div>

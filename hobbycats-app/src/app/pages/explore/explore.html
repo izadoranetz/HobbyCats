@@ -1,0 +1,41 @@
+<div class="page-app" style="background-color: var(--c-sky);">
+
+  <h1 class="page-title">Explore</h1>
+
+  <!-- Category filters -->
+  <div class="filter-row">
+    @for (cat of categories; track cat) {
+      <button
+        class="filter-chip"
+        [class.active]="activeFilter() === cat"
+        (click)="setFilter(cat)"
+      >{{ cat }}</button>
+    }
+  </div>
+
+  <!-- Group cards -->
+  @for (group of filteredGroups(); track group.id) {
+    <div class="group-card">
+      <div class="group-banner" [style.background-color]="group.color">
+        {{ group.icon }}
+      </div>
+      <div class="group-body">
+        <div>
+          <div class="group-name">{{ group.name }}</div>
+          <div class="group-meta">📍 {{ group.city }}</div>
+          <div class="group-meta">👥 {{ group.members + (isJoined(group.id) ? 1 : 0) }} members</div>
+        </div>
+        <button
+          class="btn-participate"
+          [class.joined]="isJoined(group.id)"
+          (click)="toggleJoin(group.id, $event)"
+        >
+          {{ isJoined(group.id) ? 'Joined ✓' : 'Participate' }}
+        </button>
+      </div>
+    </div>
+  }
+
+</div>
+
+<app-navbar />

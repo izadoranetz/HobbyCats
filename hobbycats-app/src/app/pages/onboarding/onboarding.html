@@ -1,0 +1,82 @@
+<div class="page-auth" style="background-color: var(--c-peach);">
+  <div class="lang-switcher">
+    <button class="lang-btn active">EN</button>
+    <button class="lang-btn">PT-BR</button>
+  </div>
+
+  <img src="hobbycats-logo.png" alt="HobbyCats" class="logo-img" />
+
+  <div class="auth-form">
+    <!-- Step 1: Personal info -->
+    @if (step() === 1) {
+      <h2 class="auth-title">Hello, let's get started!</h2>
+      <p class="auth-subtitle">Tell us about you so we can personalize your experience.</p>
+
+      <div class="form-group">
+        <label class="form-label">Name</label>
+        <input class="form-input" type="text" placeholder="How do you like to be called?" [(ngModel)]="name" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">City</label>
+        <input class="form-input" type="text" placeholder="Ex: New York" [(ngModel)]="city" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Year of birth</label>
+        <input class="form-input" type="number" placeholder="Ex: 1992" [(ngModel)]="birthYear" />
+      </div>
+
+      @if (validationError()) {
+        <p style="color: var(--c-coral); font-size: 13px; font-weight: 600; margin-bottom: 12px;">{{ validationError() }}</p>
+      }
+
+      <button class="btn-primary" (click)="goStep2()">Continue</button>
+    }
+
+    <!-- Step 2: Account setup -->
+    @if (step() === 2) {
+      <h2 class="auth-title">Let's set your account</h2>
+      <p class="auth-subtitle">Inform your e-mail and password.</p>
+
+      <div class="form-group">
+        <label class="form-label">E-mail</label>
+        <input class="form-input" type="email" placeholder="you@email.com" [(ngModel)]="email" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input class="form-input" type="password" placeholder="Min. 6 characters" [(ngModel)]="password" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Repeat password</label>
+        <input class="form-input" type="password" placeholder="Repeat password" [(ngModel)]="repeatPassword" />
+      </div>
+
+      @if (validationError()) {
+        <p style="color: var(--c-coral); font-size: 13px; font-weight: 600; margin-bottom: 12px;">{{ validationError() }}</p>
+      }
+
+      <button class="btn-primary" (click)="goStep3()">Continue</button>
+    }
+
+    <!-- Step 3: Hobby selection -->
+    @if (step() === 3) {
+      <h2 class="auth-title">Which of these hobbies interest you?</h2>
+      <p class="auth-subtitle">Pick at least 3. You can change them later.</p>
+
+      <div class="chip-grid">
+        @for (hobby of hobbies; track hobby) {
+          <button
+            class="hobby-chip"
+            [class.selected]="isSelected(hobby)"
+            (click)="toggleHobby(hobby)"
+          >{{ hobby }}</button>
+        }
+      </div>
+
+      @if (validationError()) {
+        <p style="color: var(--c-coral); font-size: 13px; font-weight: 600; margin-bottom: 12px;">{{ validationError() }}</p>
+      }
+
+      <button class="btn-primary" (click)="finish()">Let's get started!</button>
+    }
+  </div>
+</div>

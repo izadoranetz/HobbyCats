@@ -1,0 +1,5 @@
+<nav class="navbar">
+  <button class="nav-btn" [class.active]="isActive('home')" (click)="go('home')">Home</button>
+  <button class="nav-btn" [class.active]="isActive('explore')" (click)="go('explore')">Explore</button>
+  <button class="nav-btn" [class.active]="isActive('profile')" (click)="go('profile')">Profile</button>
+</nav>
